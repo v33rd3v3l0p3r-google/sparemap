@@ -1,180 +1,205 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Support Sparemap</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Buy me a chai and Maggi · Logrinse &amp; Sparemap</title>
+<meta name="description" content="Support Veer Developer’s open-source projects by sharing feedback on Sparemap or Logrinse.">
 <style>
-@font-face {
-  font-family: DM;
-  src: url(data:font/woff2;base64,%%FONT%%) format('woff2');
-  font-weight: 100 1000;
-  font-display: swap;
+@font-face{font-family:DM;src:url(data:font/woff2;base64,%%FONT%%) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:Fraunces;src:url(data:font/woff2;base64,%%SERIF%%) format("woff2");font-weight:100 900;font-display:swap}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font:16px/1.43 DM,sans-serif;color:#352217;--green:#164f3e;--line:#bba98f;--red:#a02e18;--paper:#fffcf2;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background-color:#ffdc83;background-image:radial-gradient(#b9823021 .9px,transparent 1px),linear-gradient(120deg,#ffe4a1,#ffda7b 76%);background-size:6px 6px,100% 100%;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+p,h1,h2,dl,dd{margin:0}
+button{font:inherit;line-height:1;cursor:pointer;border:0;color:inherit;padding:0;background:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #086a91;outline-offset:4px}
+
+svg.icon{display:inline-block;width:19px;height:19px;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0;vertical-align:middle}
+.wrap{width:min(1090px,90vw);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:clamp(20px,4vh,46px)}
+.brand,.tag,.total,.bill-head,.action,.thanks{display:flex;align-items:center}
+.brand{gap:10px;font-size:1.28rem;font-weight:900;letter-spacing:-.045em}
+.brand b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--green);color:#fff0ba;transform:rotate(-5deg)}
+.brand .icon{width:27px;height:27px;stroke-width:2}
+.tag{gap:7px;font-size:.82rem;font-weight:740;color:#50371d;border:1.3px solid #855f29;border-radius:24px;padding:7px 13px;background:#ffebb555}
+.tag svg.icon{width:15px;height:15px}
+main{display:grid;grid-template-columns:1.14fr 1fr;gap:clamp(32px,6vw,88px);align-items:center;flex:1;padding-block:42px 53px}
+.intro{min-width:0}
+h1{font:800 clamp(3.6rem,6.4vw,5.45rem)/.99 Fraunces,Georgia,serif;letter-spacing:-.072em;max-width:100%}
+h1 span{display:block}
+h1 em{font-style:normal;position:relative;color:var(--green);white-space:nowrap}
+h1 em svg{position:absolute;width:82%;bottom:-.02em;right:0;height:.16em;overflow:visible;z-index:-1}
+.lead{font-size:clamp(1rem,1.6vw,1.19rem);font-weight:540;letter-spacing:-.018em;max-width:425px;line-height:1.5;margin:24px 0 0 3px}
+.lead strong{font-weight:830}
+.art{max-width:495px;margin:18px 0 0 -5px}
+.art svg{width:100%;height:auto;display:block}
+.receipt{position:relative;min-width:0;background:var(--paper);padding:30px clamp(24px,2.85vw,44px) 21px;isolation:isolate;filter:drop-shadow(0 5px 0 #a56e2238) drop-shadow(0 12px 20px #8d611827)}
+.receipt::before,.receipt::after{content:"";display:block;position:absolute;height:9px;left:0;right:0;background:linear-gradient(45deg,var(--paper) 50%,transparent 50%) 0 0/16px 16px,linear-gradient(-45deg,var(--paper) 50%,transparent 50%) 0 0/16px 16px;top:-8px;z-index:-1}
+.receipt::after{top:auto;bottom:-8px;transform:rotate(180deg)}
+.bill-head{justify-content:space-between;gap:14px;padding-bottom:16px;border-bottom:1.75px dashed var(--line)}
+h2{font:760 clamp(1.6rem,2.4vw,2rem)/1.1 Fraunces,Georgia,serif;letter-spacing:-.05em}
+.stamp{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--red);border:1.6px solid;border-radius:5px;padding:5px 9px;transform:rotate(4deg)}
+dl{padding:13px 0}
+dl>div{display:flex;align-items:baseline;gap:10px;padding:6px 0}
+dt{font-weight:650;letter-spacing:-.01em}
+dl>div:after{content:"";order:1;flex:1;min-width:1em;background:radial-gradient(circle,#b5a185 1px,transparent 1.2px) 0 0/6px 4px;height:4px}
+dd{order:2;font:500 1.02rem var(--mono);white-space:nowrap}
+.total{justify-content:space-between;border-top:1.75px dashed var(--line);padding:11px 0 14px;gap:12px}
+.total span{font-size:1.15rem;font-weight:840;letter-spacing:-.03em}
+.total strong{font:850 2.38rem/1.15 DM,sans-serif;color:var(--green);letter-spacing:-.06em}
+
+a{color:inherit;text-decoration:none}
+.tag:hover{background:#fff5ce}
+#panel{border:1px solid #c8d8bd;background:#eff4e6;border-radius:16px;padding:18px;text-align:center}
+h3{font-weight:840;font-size:1.16rem;margin:0;color:var(--green);letter-spacing:-.035em}
+#panel p{font-size:.88rem;color:#3a5345;margin:5px 0 14px;line-height:1.38}
+.projects{display:flex;background:#fffdf7;border:1px solid #b6c4b1;border-radius:10px;padding:3px;margin-bottom:10px;gap:4px}
+.projects a{flex:1;font-size:.92rem;font-weight:740;padding:9px 6px;border-radius:7px;color:var(--green)}
+.projects a:hover{background:#e5edde}
+.projects a[aria-current]{background:#ffdc83;color:#352217}
+.action{justify-content:center;color:#fffef3;background:var(--green);border-radius:10px;padding:13px 9px;gap:8px;font-size:.95rem;font-weight:760}
+.action:hover{background:#103e30}
+details{color:var(--green);font-size:.85rem;margin-top:11px}
+summary{cursor:pointer;padding:3px 0;font-weight:700}
+summary:hover{text-decoration:underline}
+#template{padding:12px;background:#fffdf7;border-radius:9px;text-align:left;white-space:pre-line;user-select:all}
+#panel #template{margin:9px 0}
+#copy{font-weight:800;padding:9px;text-decoration:underline;text-underline-offset:3px}
+#panel #status{font-size:.8rem;margin:5px 0 0}
+#panel #safety{font-size:.8rem;margin:5px 0}
+.thanks{justify-content:center;gap:7px;padding-top:17px;font-size:.84rem;font-weight:700;color:#714931;text-align:center}
+.thanks .icon{fill:#da5135;color:#da5135;width:16px}
+.checks{height:26px;background:repeating-conic-gradient(var(--green) 0% 25%,#fff1b9 0% 50%) center/26px 26px;flex-shrink:0}
+:focus-visible{outline-offset:4px}
+@media(min-width:881px) and (max-height:790px){
+header{padding-top:20px}main{padding-block:26px 32px}.art{max-width:427px;margin-top:10px}
+h1{font-size:clamp(3.8rem,6.35vw,5rem)}.lead{margin-top:19px}
+.receipt{padding-block:23px 17px}.bill-head{padding-bottom:13px}dl{padding-block:10px}dl>div{padding-block:5px}.thanks{padding-top:14px}.total{padding-block:9px 12px}
 }
-* { box-sizing: border-box }
-:root {
-  --ink: #24223b;
-  --violet: #623bdc;
-  --muted: #585574;
-  font: 16px/1.5 DM, system-ui, sans-serif;
-  color: var(--ink);
+@media(max-width:1030px) and (min-width:881px){main{grid-template-columns:1fr 1.05fr;gap:32px}.receipt{padding-inline:23px}.wrap{width:93vw}h1{font-size:6.45vw}}
+@media(max-width:880px){
+.wrap{width:min(92vw,510px)}header{padding-top:18px}.brand{font-size:1.1rem;gap:7px}.brand b{width:32px;height:32px;border-radius:10px}.brand svg.icon{width:23px}
+.tag{font-size:.74rem;padding:6px 10px}
+main{display:flex;flex-direction:column;justify-content:center;gap:22px;padding-block:28px 36px}
+.intro{text-align:center;width:100%}h1{font-size:clamp(2.7rem,11.6vw,4rem);line-height:1.02}
+.lead{margin:15px auto 0;font-size:1rem;max-width:370px}
+.art{margin:12px auto 0;width:min(77%,300px)}
+.receipt{width:100%;padding:24px 27px 16px}dl{padding-block:9px}
+dl>div{padding-block:4px}.bill-head{padding-bottom:12px}.thanks{padding-top:14px}.total{padding-block:9px 11px}
 }
-body {
-  display: grid;
-  min-height: 100vh;
-  min-height: 100svh;
-  margin: 0;
-  padding: 32px 20px 38px;
-  place-items: center;
-  background: radial-gradient(circle, #d6caf6 1px, transparent 1.4px) 0 0 / 19px 19px, #f1ecff;
+@media(max-width:510px){
+.wrap{width:92vw}main{padding-block:22px 30px;gap:15px}
+.lead{font-size:.94rem;max-width:335px;line-height:1.4;margin-top:13px}
+.receipt{padding:19px 18px 14px}.art{width:min(63%,240px);margin-top:5px}
+h2{font-size:1.54rem}.bill-head{padding-bottom:10px}.stamp{font-size:.65rem}
+.total strong{font-size:2rem}.total span{font-size:1.02rem}
+dt,dd{font-size:.95rem}dl>div{padding-block:3px}
+
+.thanks{font-size:.76rem;padding-top:12px}
+.checks{height:20px;background-size:20px 20px}
 }
-main { width: min(100%, 586px); min-width: 0; text-align: center }
-a, button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: inherit;
-  font-weight: 730;
-  text-decoration: none;
-}
-:focus-visible { outline: 3px solid var(--violet); outline-offset: 5px }
-.brand {
-  margin-bottom: 22px;
-  font-size: 25px;
-  font-weight: 875;
-  letter-spacing: -.06em;
-}
-.brand svg { width: 33px; height: 33px }
-article {
-  padding: clamp(24px, 5vw, 38px) clamp(17px, 6vw, 46px) 22px;
-  border: 2px solid var(--ink);
-  border-radius: 22px;
-  background: #fffefa;
-  box-shadow: 6px 6px 0 var(--ink);
-}
-.art svg { display: block; width: 144px; height: 72px; margin: auto }
-h1 {
-  margin: 16px 0 12px;
-  font-size: clamp(1.8rem, 5vw, 2.28rem);
-  font-weight: 840;
-  letter-spacing: -.055em;
-  line-height: 1.12;
-  text-wrap: balance;
-}
-p { margin: 0; color: var(--muted); text-wrap: pretty }
-.thanks { max-width: 420px; margin: auto }
-.prompt {
-  margin: 24px 0 16px;
-  text-align: left;
-  background: #f4f0ff;
-  border: 1px solid #dcd1fb;
-  border-radius: 13px;
-  padding: 16px 19px;
-}
-h2 { font-size: .92rem; margin: 0 0 6px; font-weight: 780; color: #5132b4 }
-#template {
-  color: var(--ink);
-  font-size: .975rem;
-  white-space: pre-line;
-  user-select: all;
-  -webkit-user-select: all;
-}
-button {
-  width: 100%;
-  padding: 12px;
-  border: 2px solid var(--ink);
-  border-radius: 11px;
-  box-shadow: 3px 3px 0 var(--ink);
-  font: inherit;
-  font-weight: 730;
-  background: var(--violet);
-  color: white;
-  cursor: pointer;
-}
-button:hover { background: #5231bc }
-button:active { transform: translate(3px, 3px); box-shadow: none }
-#status { margin-top: 14px; font-size: .84rem }
-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 12px;
-  border-top: 1px solid #dfdaec;
-  padding-top: 13px;
-  margin-top: 22px;
-  font-size: .9rem;
-}
-footer a { min-height: 36px }
-footer a:hover { text-decoration: underline; text-underline-offset: 3px; color: var(--violet) }
-.icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
-@media (max-width: 480px) {
-  body { padding: 18px 15px 24px }
-  article { padding: 20px 17px 16px }
-  .brand { margin-bottom: 14px }
-  h1 { margin-block: 12px 8px }
-  footer { justify-content: center; gap: 0 16px; margin-top: 14px; font-size: .86rem }
-  footer a { gap: 5px }
-  .prompt { padding: 14px; margin-top: 16px }
-}
-@media (max-height: 765px) and (min-width: 481px) {
-  body { padding-block: 16px 22px }
-  .brand { margin-bottom: 14px }
-  article { padding-block: 25px 14px }
-  .prompt { margin-top: 16px }
-}
+@media(max-width:370px){.brand{font-size:.96rem}.tag{padding:5px 7px}.receipt{padding-inline:15px}}
+
+@media(max-width:510px){#panel{padding:13px}.action{font-size:.88rem}.tag{gap:4px}.tag .icon{width:14px}}
+@media(max-width:370px){.tag{font-size:.7rem}.brand{font-size:.92rem}.brand b{width:27px;height:27px}}
 </style>
 </head>
 <body>
-<main>
-  <a class="brand" href="./index.html"><!--LOGO-->Sparemap</a>
-  <article>
-    <div class="art" aria-hidden="true"><!--CHAI--></div>
-    <h1>Buy me a chai and Maggi</h1>
-    <p class="thanks">Thanks for supporting Sparemap! Payments aren’t open. You can help by trying the demo and sharing feedback.</p>
-    <section class="prompt" aria-labelledby="template-label">
-      <h2 id="template-label">Feedback template</h2>
-      <p id="template">In the demo, I switched off …
+<header class="wrap">
+ <div class="brand"><b><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg></b>Veer Developer</div>
+
+ <a id="back" class="tag" href="./index.html">
+   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+   <span>Back to Sparemap</span>
+ </a>
+</header>
+<main class="wrap">
+ <section class="intro">
+  <h1><span>Buy me a chai</span><em>&amp; Maggi<svg viewBox="0 0 255 13" aria-hidden="true"><path d="M1 10Q99-6 251 6Q258 7 249 11Q130 4 4 13Z" fill="#dd4b2b"/></svg></em></h1>
+  <p class="lead">This is my favourite coding break. If <strong>Logrinse</strong> or <strong>Sparemap</strong> helped you, I’d love to hear what worked and where you got stuck.</p>
+  <div class="art"><!--SNACKS--></div>
+ </section>
+
+ <section class="receipt" aria-label="Snack bill and project feedback">
+  <div class="bill-head"><h2>The snack bill</h2><span class="stamp">One combo</span></div>
+  <dl><div><dt>Chai</dt><dd>₹10</dd></div><div><dt>Maggi</dt><dd>₹10</dd></div><div><dt>Extra Maggi masala</dt><dd>₹5</dd></div></dl>
+  <div class="total"><span>Total</span><strong>₹25</strong></div>
+
+  <section id="panel" aria-labelledby="how">
+   <h3 id="how">Support the projects</h3>
+   <p>Payments are off for now. Pick a project to share feedback on GitHub.</p>
+   <nav class="projects" aria-label="Choose a project">
+    <a href="#sparemap" aria-current="true">Sparemap</a>
+    <a href="#logrinse">Logrinse</a>
+   </nav>
+   <a class="action" id="feedback" href="https://github.com/v33rd3v3l0p3r-google/sparemap/issues" target="_blank" rel="noopener noreferrer">
+    <span>Give Sparemap feedback</span>
+    <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+   </a>
+   <details>
+    <summary>Feedback template</summary>
+    <p id="safety">GitHub issues are public. Use made-up examples and leave out private logs, names and file paths.</p>
+    <p id="template">In the demo, I switched off …
 I expected …
 What happened was …
 One thing I’d change is …</p>
-    </section>
-    <button id="copy" type="button">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>
-      Copy feedback template
-    </button>
-    <p id="status" role="status">Nothing is sent. Omit names and file details.</p>
-    <footer>
-      <a href="./index.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
-        Back to Sparemap
-      </a>
-      <a href="https://github.com/v33rd3v3l0p3r-google/sparemap/issues" target="_blank" rel="noopener noreferrer">
-        Feedback on GitHub
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
-      </a>
-    </footer>
-  </article>
+    <button id="copy" type="button">Copy feedback template</button>
+    <p id="status" role="status"></p>
+   </details>
+  </section>
+  <p class="thanks"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.7 12.5C-2 6 6-1 12 6c6-7 14 0 8.3 6.5Z"/></svg>Thanks for supporting my open-source work!</p>
+ </section>
 </main>
+<div class="checks" aria-hidden="true"></div>
+
 <script>
-const template = document.getElementById('template');
-const notice = document.getElementById('status');
-document.getElementById('copy').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(template.textContent);
-    notice.textContent = 'Copied! Paste it into a message and fill in the blanks.';
-  } catch {
-    // Some file viewers disable clipboard access. Keep manual copying available.
-    const range = document.createRange();
-    range.selectNodeContents(template);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    notice.textContent = 'Template selected. Use the Copy command on your device.';
+const template = document.querySelector('#template')
+const notice = document.querySelector('#status')
+const sparemapExample = template.textContent
+const logrinseExample = 'I tried redacting this made-up example …\nI expected …\nWhat happened was …\nOne thing I’d change is …'
+const back = document.querySelector('#back')
+const feedback = document.querySelector('#feedback')
+const projects = document.querySelectorAll('.projects a')
+let selection = ''
+
+function updateProject() {
+  const isLogrinse = location.hash === '#logrinse'
+  const project = isLogrinse ? 'Logrinse' : 'Sparemap'
+  selection = project.toLowerCase()
+  for (const link of projects) {
+    if (link.hash === '#' + selection) link.setAttribute('aria-current','true')
+    else link.removeAttribute('aria-current')
   }
-});
+  back.href = isLogrinse ? 'https://v33rd3v3l0p3r-google.github.io/logrinse/' : './index.html'
+  back.querySelector('span').textContent = 'Back to ' + project
+  feedback.href = 'https://github.com/v33rd3v3l0p3r-google/' + selection + '/issues'
+  feedback.querySelector('span').textContent = 'Give ' + project + ' feedback'
+  template.textContent = isLogrinse ? logrinseExample : sparemapExample
+  notice.textContent = ''
+}
+window.addEventListener('hashchange', updateProject)
+updateProject()
+
+document.querySelector('#copy').addEventListener('click', async () => {
+  const current = selection
+  try {
+    await navigator.clipboard.writeText(template.textContent)
+    if (selection === current) notice.textContent = 'Copied! Paste the template into your message.'
+  } catch {
+    if (selection !== current) return
+    const range = document.createRange()
+    range.selectNodeContents(template)
+    const selected = window.getSelection()
+    selected.removeAllRanges()
+    selected.addRange(range)
+    notice.textContent = 'Template selected. Use the Copy command on your device.'
+  }
+})
 </script>
 </body>
 </html>

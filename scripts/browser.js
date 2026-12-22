@@ -121,6 +121,25 @@ async function exercise(page, root) {
   assert.deepEqual(await readFile(join(desk, 'notes.bin')), original)
 }
 
+async function checkSupportPage(page) {
+  const support = new URL('support.html',app)
+  await page.goto(support.href)
+  assert.deepEqual(await page.locator('dd').allTextContents(), ['₹10','₹10','₹5'])
+  assert.equal(await page.locator('.total strong').innerText(), '₹25')
+  await page.locator('summary').click()
+  for (const name of ['Sparemap','Logrinse','Sparemap']) {
+    await page.getByRole('link', { name, exact: true }).click()
+    const link = page.getByRole('link', { name: 'Give ' + name + ' feedback' })
+    const repo = name.toLowerCase()
+    assert.equal(await link.getAttribute('href'), 'https://github.com/v33rd3v3l0p3r-google/' + repo + '/issues')
+    assert.match(await page.locator('#template').innerText(), repo === 'sparemap' ? /demo/ : /redacting/)
+    assert.equal(await page.locator('#back').innerText(), 'Back to ' + name)
+  }
+  await page.goto(support.href + '#logrinse')
+  await page.reload()
+  assert.equal(await page.locator('[aria-current]').innerText(), 'Logrinse')
+}
+
 const root = await mkdtemp(join(resolve(tmpdir()), 'sparemap-browser-'))
 let browser
 try {
@@ -135,8 +154,9 @@ try {
   page.on('pageerror', error => errors.push(error.message))
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
   await exercise(page, root)
+  await checkSupportPage(page)
   assert.deepEqual(errors, [])
-  console.log('Offline browser checks passed for simulations, snapshots, nested folders and rescue ZIPs.')
+  console.log('Offline browser checks passed for simulations, snapshots, nested folders, rescue ZIPs and support.')
 } finally {
   await browser?.close()
   assert.equal(dirname(root), resolve(tmpdir()))

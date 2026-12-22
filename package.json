@@ -36,6 +36,7 @@
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/fraunces": "5.3.2",
     "@noble/hashes": "2.4.0",
     "esbuild": "0.28.1",
     "fflate": "0.8.4",
