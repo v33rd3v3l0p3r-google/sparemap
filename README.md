@@ -2,7 +2,9 @@
 
 **What would you lose if a drive failed?** Pick a folder on each of your devices, then flip one or more switches. Sparemap shows exactly which distinct file contents would disappear from the scans, even if some copies have been renamed.
 
-[Try the interactive demo](https://v33rd3v3l0p3r-google.github.io/sparemap/) · [Get the standalone HTML](https://github.com/v33rd3v3l0p3r-google/sparemap/raw/refs/heads/main/Sparemap-offline.html) · [Command line](https://github.com/v33rd3v3l0p3r-google/sparemap/blob/main/CLI.md)
+[Try the demo](https://v33rd3v3l0p3r-google.github.io/sparemap/) · [Download the offline app](https://github.com/v33rd3v3l0p3r-google/sparemap/releases/latest/download/Sparemap-offline.html) · [npm package](https://www.npmjs.com/package/sparemap) · [Release notes](https://github.com/v33rd3v3l0p3r-google/sparemap/releases/latest)
+
+Open the downloaded HTML in your browser, or run `npx sparemap --help` with Node.js 22 or newer.
 
 ![A demo laptop fails and seven of forty distinct files lose their last copy.](https://raw.githubusercontent.com/v33rd3v3l0p3r-google/sparemap/main/docs/preview.png)
 
