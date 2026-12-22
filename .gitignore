@@ -1,0 +1,8 @@
+node_modules/
+*.tgz
+*.sparemap.json
+sparemap-*.zip
+sparemap-checklist.txt
+.DS_Store
+Thumbs.db
+.env*

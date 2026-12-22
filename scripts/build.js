@@ -1,0 +1,26 @@
+import {readFileSync, mkdirSync, writeFileSync} from 'node:fs'
+import {build} from 'esbuild'
+
+const read = file => readFileSync(file,'utf8').replaceAll('\r\n','\n').trim()
+const font = readFileSync('node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2','base64')
+const bundle = await build({
+  entryPoints: ['web/app.js'], write: false, bundle: true, minify: true,
+  format:'iife', target:'es2022', legalComments:'none', charset:'utf8'
+})
+const logo = read('web/logo.svg')
+const fill = text => text.replace('%%FONT%%',font)
+  .replace('<!--CHAI-->',()=>read('web/chai.svg')).replace('<!--LOGO-->',()=>logo)
+  .replace('%%FAVICON%%',()=>encodeURIComponent(logo))
+const notices = ['fflate','@noble/hashes','@fontsource-variable/dm-sans']
+  .map(name=>'## '+name+'\n\n'+read('node_modules/'+name+'/LICENSE')).join('\n\n')
+writeFileSync('THIRD_PARTY.md','# Bundled software and font licenses\n\n'+notices+'\n')
+const footer = '\n<!--\n'+read('LICENSE')+'\n\n'+notices.replaceAll('--','—')+'\n-->\n'
+mkdirSync('docs',{recursive:true})
+const index = fill(read('web/index.html').replace('/*STYLE*/',()=>read('web/style.css'))
+  .replace('/*APP*/',()=>bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'))) + footer
+writeFileSync('docs/index.html',index)
+writeFileSync('docs/support.html',fill(read('web/support.html')) + footer)
+// The movable single-file edition uses the embedded support dialog.
+const single = index.replace(/<a id="support"[^>]+>/,'<button id="support" data-action="support">')
+  .replace('Maggi</a>','Maggi</button>')
+writeFileSync('Sparemap-offline.html',single)

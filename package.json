@@ -1,0 +1,41 @@
+{
+  "name": "sparemap",
+  "version": "0.1.0",
+  "description": "See which files you would lose if a drive failed, across folders and portable snapshots.",
+  "license": "MIT",
+  "homepage": "https://v33rd3v3l0p3r-google.github.io/sparemap/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/v33rd3v3l0p3r-google/sparemap.git"
+  },
+  "bugs": { "url": "https://github.com/v33rd3v3l0p3r-google/sparemap/issues" },
+  "type": "module",
+  "bin": {
+    "sparemap": "./bin/sparemap.js"
+  },
+  "exports": "./src/core.js",
+  "files": [
+    "bin/sparemap.js",
+    "src/core.js",
+    "docs/index.html",
+    "docs/support.html",
+    "CLI.md",
+    "THIRD_PARTY.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test",
+    "test:browser": "node scripts/browser.js",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@noble/hashes": "2.4.0",
+    "esbuild": "0.28.1",
+    "fflate": "0.8.4",
+    "playwright-core": "1.66.0"
+  }
+}

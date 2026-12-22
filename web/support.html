@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Support Sparemap</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url(data:font/woff2;base64,%%FONT%%) format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+:root {
+  --ink: #24223b;
+  --violet: #623bdc;
+  --muted: #585574;
+  font: 16px/1.5 DM, system-ui, sans-serif;
+  color: var(--ink);
+}
+body {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 32px 20px 38px;
+  place-items: center;
+  background: radial-gradient(circle, #d6caf6 1px, transparent 1.4px) 0 0 / 19px 19px, #f1ecff;
+}
+main { width: min(100%, 586px); min-width: 0; text-align: center }
+a, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: inherit;
+  font-weight: 730;
+  text-decoration: none;
+}
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 5px }
+.brand {
+  margin-bottom: 22px;
+  font-size: 25px;
+  font-weight: 875;
+  letter-spacing: -.06em;
+}
+.brand svg { width: 33px; height: 33px }
+article {
+  padding: clamp(24px, 5vw, 38px) clamp(17px, 6vw, 46px) 22px;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  background: #fffefa;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.art svg { display: block; width: 144px; height: 72px; margin: auto }
+h1 {
+  margin: 16px 0 12px;
+  font-size: clamp(1.8rem, 5vw, 2.28rem);
+  font-weight: 840;
+  letter-spacing: -.055em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+p { margin: 0; color: var(--muted); text-wrap: pretty }
+.thanks { max-width: 420px; margin: auto }
+.prompt {
+  margin: 24px 0 16px;
+  text-align: left;
+  background: #f4f0ff;
+  border: 1px solid #dcd1fb;
+  border-radius: 13px;
+  padding: 16px 19px;
+}
+h2 { font-size: .92rem; margin: 0 0 6px; font-weight: 780; color: #5132b4 }
+#template {
+  color: var(--ink);
+  font-size: .975rem;
+  white-space: pre-line;
+  user-select: all;
+  -webkit-user-select: all;
+}
+button {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 11px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font: inherit;
+  font-weight: 730;
+  background: var(--violet);
+  color: white;
+  cursor: pointer;
+}
+button:hover { background: #5231bc }
+button:active { transform: translate(3px, 3px); box-shadow: none }
+#status { margin-top: 14px; font-size: .84rem }
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  border-top: 1px solid #dfdaec;
+  padding-top: 13px;
+  margin-top: 22px;
+  font-size: .9rem;
+}
+footer a { min-height: 36px }
+footer a:hover { text-decoration: underline; text-underline-offset: 3px; color: var(--violet) }
+.icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
+@media (max-width: 480px) {
+  body { padding: 18px 15px 24px }
+  article { padding: 20px 17px 16px }
+  .brand { margin-bottom: 14px }
+  h1 { margin-block: 12px 8px }
+  footer { justify-content: center; gap: 0 16px; margin-top: 14px; font-size: .86rem }
+  footer a { gap: 5px }
+  .prompt { padding: 14px; margin-top: 16px }
+}
+@media (max-height: 765px) and (min-width: 481px) {
+  body { padding-block: 16px 22px }
+  .brand { margin-bottom: 14px }
+  article { padding-block: 25px 14px }
+  .prompt { margin-top: 16px }
+}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="./index.html"><!--LOGO-->Sparemap</a>
+  <article>
+    <div class="art" aria-hidden="true"><!--CHAI--></div>
+    <h1>Buy me a chai and Maggi</h1>
+    <p class="thanks">Thanks for supporting Sparemap! Payments aren’t open. You can help by trying the demo and sharing feedback.</p>
+    <section class="prompt" aria-labelledby="template-label">
+      <h2 id="template-label">Feedback template</h2>
+      <p id="template">In the demo, I switched off …
+I expected …
+What happened was …
+One thing I’d change is …</p>
+    </section>
+    <button id="copy" type="button">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>
+      Copy feedback template
+    </button>
+    <p id="status" role="status">Nothing is sent. Omit names and file details.</p>
+    <footer>
+      <a href="./index.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+        Back to Sparemap
+      </a>
+      <a href="https://github.com/v33rd3v3l0p3r-google/sparemap/issues" target="_blank" rel="noopener noreferrer">
+        Feedback on GitHub
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+      </a>
+    </footer>
+  </article>
+</main>
+<script>
+const template = document.getElementById('template');
+const notice = document.getElementById('status');
+document.getElementById('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(template.textContent);
+    notice.textContent = 'Copied! Paste it into a message and fill in the blanks.';
+  } catch {
+    // Some file viewers disable clipboard access. Keep manual copying available.
+    const range = document.createRange();
+    range.selectNodeContents(template);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    notice.textContent = 'Template selected. Use the Copy command on your device.';
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Simulate a failed drive and see which files would disappear. Compare local folders or snapshots, then save the files that need a spare copy.">
+<title>Sparemap — What would you lose?</title>
+<link rel="icon" href="data:image/svg+xml,%%FAVICON%%">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><!--LOGO-->Sparemap</div>
+  <div class="actions">
+    <span class="local"><span data-icon="shield"></span> Local only</span>
+    <button data-action="help" class="plain help" aria-label="How it works"><span data-icon="help"></span><span>How it works</span></button>
+    <button data-action="add" class="primary"><span data-icon="plus"></span>Add storage</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>What would you lose?</h1>
+      <p>Switch off a device to see which files would disappear.</p></div>
+    <div class="modes" role="group" aria-label="Choose a workspace">
+      <button data-action="demo" aria-pressed="true"><span data-icon="play"></span>Demo</button>
+      <button data-action="mine" aria-pressed="false"><span data-icon="folder"></span>My files</button>
+    </div>
+  </div>
+  <section id="devices" aria-label="Storage devices"></section>
+  <div id="caution"></div>
+  <section id="report" aria-label="Simulation report">
+    <div id="summary" role="status">Preparing demo files…</div>
+    <div id="meter"></div>
+    <div class="toolbar">
+      <div id="filters" role="group" aria-label="Filter files"></div>
+      <label class="search"><span data-icon="search"></span><input type="search" id="query" placeholder="Search files…" aria-label="Search file paths" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <div id="rows"></div>
+    <div id="pages"></div>
+  </section>
+  <footer><span id="note"></span><button class="plain" data-action="details"><span data-icon="info"></span>Privacy &amp; limitations</button>
+  <a id="support" href="./support.html" target="_blank" rel="noopener noreferrer"><!--CHAI-->Buy me a chai and Maggi</a></footer>
+</main>
+<dialog aria-labelledby="dialog-title" id="modal"></dialog>
+<input hidden type="file" webkitdirectory multiple id="folder">
+<input hidden type="file" accept=".json,application/json" id="snapshot">
+<div role="status" id="toast" hidden></div>
+<script>/*APP*/</script>
+</body>
+</html>

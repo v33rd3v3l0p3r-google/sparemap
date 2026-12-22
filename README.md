@@ -1,0 +1,49 @@
+# Sparemap
+
+**What would you lose if a drive failed?** Pick a folder on each of your devices, then flip one or more switches. Sparemap shows exactly which distinct file contents would disappear from the scans, even if some copies have been renamed.
+
+[Try the interactive demo](https://v33rd3v3l0p3r-google.github.io/sparemap/) · [Get the standalone HTML](https://github.com/v33rd3v3l0p3r-google/sparemap/raw/refs/heads/main/Sparemap-offline.html) · [Command line](CLI.md)
+
+![A demo laptop fails and seven of forty distinct files lose their last copy.](docs/preview.png)
+
+## Try a failure in 30 seconds
+
+1. Open the demo. The laptop is already offline. Seven files have no other copy.
+2. Switch off the backup drive too. The count rises to 21, including files that were on both devices.
+3. Switch everything back on. Thirteen files only exist on one device each. Open **All files** and search for `Sunrise print` to find the same photo under different names.
+4. Use **Rescue files** to try the ZIP. All demo files are generated locally, including the postcards and music.
+
+## Check your own storage
+
+Choose **My files**. Scan one folder per independent physical device. To compare computers that aren't in the same room, use a device's **…** menu to save a snapshot. Transfer that small JSON file privately, then choose **Add storage → Import a snapshot** on the other computer.
+
+Each card shows the number of paths on that device. The report counts each unique file body once across all cards. Two identical photos in separate folders on the same laptop still have only one location. A renamed copy on a USB drive counts as a second location. Two versions of a file with the same name but different bytes are separate entries.
+
+**Rescue files** saves one readable original per selected file body in a ZIP. To save just one, open its row. The export checks every included file against its scan again. Keep the ZIP on a different device, extract it and check that the files open. Rescan to update the map.
+
+## What the results mean
+
+- The app reads only the files returned by the browser. Hidden items, inaccessible files, empty directories, permissions and metadata may be absent. The app never writes to the source folders.
+- The switches are a simulation. Sparemap cannot check whether two folders are on separate disks, whether a device is healthy, or whether a synced deletion would reach another device. Verify your backups independently before deleting anything.
+- Matching uses file size and SHA-256. A change to even a photo's embedded metadata can make it a different file. The app does not attempt visual matching.
+- Snapshots contain names, relative paths, sizes, timestamps and fingerprints. **Keep snapshots and checklists private.** A snapshot records an earlier scan, carries no file contents and cannot restore a missing original.
+- ZIPs are unencrypted and limited to 5,000 files or 256 MiB per download. Imported snapshots without local originals are excluded and identified before export. For larger transfers use the checklist. Browser snapshot imports are limited to 32 MiB.
+- The app runs in memory. Closing the tab drops the session. No account, analytics or server is required. Browser folder selection works best on a desktop. Use the CLI for large collections or systems without a folder picker.
+
+## Run from source
+
+Open `docs/index.html` in a current browser. All assets are bundled. For a single movable file, open `Sparemap-offline.html`. The CLI and portable comparison engine need Node.js 22+ and use only Node built-ins.
+
+```sh
+node bin/sparemap.js scan ./Photos --name Laptop --out laptop.sparemap.json
+node bin/sparemap.js scan ./Backup --name USB --out usb.sparemap.json
+node bin/sparemap.js compare laptop.sparemap.json usb.sparemap.json --lose 1
+```
+
+See the [CLI guide](CLI.md) for cross-device workflows and JSON output. For the JavaScript API, import `createSnapshot`, `parseSnapshot` and `analyze` from `src/core.js`. The [tests](test/core.test.js) include working examples.
+
+## Support
+
+[Buy me a chai and Maggi](https://v33rd3v3l0p3r-google.github.io/sparemap/support.html) · Payments aren't open. Help by [reporting a confusing result](https://github.com/v33rd3v3l0p3r-google/sparemap/issues) with made-up files or by [contributing a test](CONTRIBUTING.md).
+
+[MIT license](LICENSE) · [Third-party licenses](THIRD_PARTY.md)
