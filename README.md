@@ -2,9 +2,9 @@
 
 **What would you lose if a drive failed?** Pick a folder on each of your devices, then flip one or more switches. Sparemap shows exactly which distinct file contents would disappear from the scans, even if some copies have been renamed.
 
-[Try the interactive demo](https://v33rd3v3l0p3r-google.github.io/sparemap/) · [Get the standalone HTML](https://github.com/v33rd3v3l0p3r-google/sparemap/raw/refs/heads/main/Sparemap-offline.html) · [Command line](CLI.md)
+[Try the interactive demo](https://v33rd3v3l0p3r-google.github.io/sparemap/) · [Get the standalone HTML](https://github.com/v33rd3v3l0p3r-google/sparemap/raw/refs/heads/main/Sparemap-offline.html) · [Command line](https://github.com/v33rd3v3l0p3r-google/sparemap/blob/main/CLI.md)
 
-![A demo laptop fails and seven of forty distinct files lose their last copy.](docs/preview.png)
+![A demo laptop fails and seven of forty distinct files lose their last copy.](https://raw.githubusercontent.com/v33rd3v3l0p3r-google/sparemap/main/docs/preview.png)
 
 ## Try a failure in 30 seconds
 
@@ -30,20 +30,24 @@ Each card shows the number of paths on that device. The report counts each uniqu
 - ZIPs are unencrypted and limited to 5,000 files or 256 MiB per download. Imported snapshots without local originals are excluded and identified before export. For larger transfers use the checklist. Browser snapshot imports are limited to 32 MiB.
 - The app runs in memory. Closing the tab drops the session. No account, analytics or server is required. Browser folder selection works best on a desktop. Use the CLI for large collections or systems without a folder picker.
 
+## Use the command line
+
+With Node.js 22 or newer, run `npx sparemap --help` or install the CLI with `npm install --global sparemap`. You can compare snapshots made in the app or scan folders directly.
+
+```sh
+npx sparemap scan ./Photos --name Laptop --out laptop.sparemap.json
+npx sparemap scan ./Backup --name USB --out usb.sparemap.json
+npx sparemap compare laptop.sparemap.json usb.sparemap.json --lose 1
+```
+
 ## Run from source
 
 Open `docs/index.html` in a current browser. All assets are bundled. For a single movable file, open `Sparemap-offline.html`. The CLI and portable comparison engine need Node.js 22+ and use only Node built-ins.
 
-```sh
-node bin/sparemap.js scan ./Photos --name Laptop --out laptop.sparemap.json
-node bin/sparemap.js scan ./Backup --name USB --out usb.sparemap.json
-node bin/sparemap.js compare laptop.sparemap.json usb.sparemap.json --lose 1
-```
-
-See the [CLI guide](CLI.md) for cross-device workflows and JSON output. For the JavaScript API, import `createSnapshot`, `parseSnapshot` and `analyze` from `src/core.js`. The [tests](test/core.test.js) include working examples.
+Run `node bin/sparemap.js --help` in a checkout. See the [CLI guide](https://github.com/v33rd3v3l0p3r-google/sparemap/blob/main/CLI.md) for cross-device workflows and JSON output. The JavaScript API exports `createSnapshot`, `parseSnapshot` and `analyze` from `sparemap`. The [tests](https://github.com/v33rd3v3l0p3r-google/sparemap/blob/main/test/core.test.js) include working examples.
 
 ## Support
 
-[Buy me a chai and Maggi](https://v33rd3v3l0p3r-google.github.io/sparemap/support.html) · Payments aren't open. Help by [reporting a confusing result](https://github.com/v33rd3v3l0p3r-google/sparemap/issues) with made-up files or by [contributing a test](CONTRIBUTING.md).
+[Buy me a chai and Maggi](https://v33rd3v3l0p3r-google.github.io/sparemap/support.html) opens the current support options. You can also help by [reporting a confusing result](https://github.com/v33rd3v3l0p3r-google/sparemap/issues) with made-up files or by [contributing a test](https://github.com/v33rd3v3l0p3r-google/sparemap/blob/main/CONTRIBUTING.md).
 
-[MIT license](LICENSE) · [Third-party licenses](THIRD_PARTY.md)
+[MIT license](https://github.com/v33rd3v3l0p3r-google/sparemap/blob/main/LICENSE) · [Third-party licenses](https://github.com/v33rd3v3l0p3r-google/sparemap/blob/main/THIRD_PARTY.md)

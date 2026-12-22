@@ -4,6 +4,9 @@
   "description": "See which files you would lose if a drive failed, across folders and portable snapshots.",
   "license": "MIT",
   "homepage": "https://v33rd3v3l0p3r-google.github.io/sparemap/",
+  "funding": "https://v33rd3v3l0p3r-google.github.io/sparemap/support.html",
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
+  "keywords": ["backup", "file-comparison", "offline", "storage", "cli"],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/v33rd3v3l0p3r-google/sparemap.git"
@@ -11,7 +14,7 @@
   "bugs": { "url": "https://github.com/v33rd3v3l0p3r-google/sparemap/issues" },
   "type": "module",
   "bin": {
-    "sparemap": "./bin/sparemap.js"
+    "sparemap": "bin/sparemap.js"
   },
   "exports": "./src/core.js",
   "files": [
