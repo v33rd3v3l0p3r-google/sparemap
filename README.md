@@ -15,6 +15,35 @@ Open the downloaded HTML in your browser, or run `npx sparemap --help` with Node
 3. Switch everything back on. Thirteen files only exist on one device each. Open **All files** and search for `Sunrise print` to find the same photo under different names.
 4. Use **Rescue files** to try the ZIP. All demo files are generated locally, including the postcards and music.
 
+**Was the jump from 7 to 21 clear?** [Tell us what you expected](https://github.com/v33rd3v3l0p3r-google/sparemap/issues/new?template=demo-feedback.md). Use the demo or fictional files only. Keep real snapshots and file names private.
+
+## Try it from Node.js without scanning a drive
+
+Run `npm install sparemap@0.1.0` in a project with Node.js 22 or later. Save the following as `demo.mjs` and run `node demo.mjs`. All files here are invented in memory.
+
+```js
+import { analyze, createSnapshot } from 'sparemap';
+import { createHash } from 'node:crypto';
+
+function file(path, text) {
+  return {
+    path, size: Buffer.byteLength(text),
+    sha256: createHash('sha256').update(text).digest('hex')
+  };
+}
+
+const laptop = createSnapshot('Laptop', [
+  file('notes.txt', 'study notes'),
+  file('draft.txt', 'unsaved elsewhere'),
+  file('copies/draft.txt', 'unsaved elsewhere')
+]);
+const usb = createSnapshot('USB', [file('renamed.txt', 'study notes')]);
+const result = analyze([laptop, usb], [laptop.id]);
+console.log(result.lostCount); // 1
+```
+
+The renamed notes survive on the USB. Both copies of the draft disappear together because they share one device. Try changing the USB contents from `study notes` to `old notes`. The lost count becomes 2.
+
 ## Check your own storage
 
 Choose **My files**. Scan one folder per independent physical device. To compare computers that aren't in the same room, use a device's **…** menu to save a snapshot. Transfer that small JSON file privately, then choose **Add storage → Import a snapshot** on the other computer.
