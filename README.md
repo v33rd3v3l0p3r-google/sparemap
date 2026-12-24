@@ -8,6 +8,15 @@ Open the downloaded HTML in your browser, or run `npx sparemap --help` with Node
 
 ![A demo laptop fails and seven of forty distinct files lose their last copy.](https://raw.githubusercontent.com/v33rd3v3l0p3r-google/sparemap/main/docs/preview.png)
 
+<details>
+<summary>Would two copies on one drive survive a failure? Watch the 10-second demo.</summary>
+
+![A laptop failure takes both local copies of a draft offline. A renamed copy on a separate USB drive survives.](https://raw.githubusercontent.com/v33rd3v3l0p3r-google/sparemap/main/docs/sparemap-demo.gif)
+
+The simulator counts locations with matching contents. A second folder on the same device cannot protect a file from losing that device.
+
+</details>
+
 ## Try a failure in 30 seconds
 
 1. Open the demo. The laptop is already offline. Seven files have no other copy.
