@@ -126,6 +126,21 @@ async function checkSupportPage(page) {
   await page.goto(support.href)
   assert.deepEqual(await page.locator('dd').allTextContents(), ['₹10','₹10','₹5'])
   assert.equal(await page.locator('.total strong').innerText(), '₹25')
+  const qr = page.locator('.qr img')
+  assert.equal(await qr.getAttribute('src'), 'assets/qr.png')
+  assert.ok(await qr.evaluate(img => img.naturalWidth > 0))
+  const upiId = await page.locator('#upi-id').innerText()
+  if (upiId === 'yourname@upi') assert.match(await page.locator('#upi-note').innerText(), /Preview only/)
+  // Exercise copy and permission denial without touching the system clipboard.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {value: {
+      async writeText(text) { window.lastCopy = text }
+    }})
+  })
+  const copyUpi = page.getByRole('button', {name:'Copy UPI ID'})
+  await copyUpi.click()
+  assert.equal(await page.evaluate(() => window.lastCopy), upiId)
+  assert.equal(await page.locator('#upi-status').innerText(), 'UPI ID copied.')
   await page.locator('summary').click()
   for (const name of ['Sparemap','Logrinse','Sparemap']) {
     await page.getByRole('link', { name, exact: true }).click()
@@ -135,6 +150,17 @@ async function checkSupportPage(page) {
     assert.match(await page.locator('#template').innerText(), repo === 'sparemap' ? /demo/ : /redacting/)
     assert.equal(await page.locator('#back').innerText(), 'Back to ' + name)
   }
+  await page.locator('#copy').click()
+  assert.equal(await page.evaluate(() => window.lastCopy), await page.locator('#template').textContent())
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => { throw new Error('Permission denied') }
+  })
+  await copyUpi.click()
+  assert.equal(await page.evaluate(() => getSelection().toString()), upiId)
+  assert.match(await page.locator('#upi-status').innerText(), /Text selected/)
+  assert.match(await page.locator('#status').innerText(), /Copied!/)
+  await page.setViewportSize({width:320,height:640})
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
   await page.goto(support.href + '#logrinse')
   await page.reload()
   assert.equal(await page.locator('[aria-current]').innerText(), 'Logrinse')

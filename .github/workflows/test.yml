@@ -19,6 +19,6 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run build
-      - run: git diff --exit-code -- docs/index.html docs/support.html Sparemap-offline.html THIRD_PARTY.md
+      - run: git diff --exit-code -- docs/index.html docs/support.html docs/assets/qr.png Sparemap-offline.html THIRD_PARTY.md
       - if: matrix.os == 'ubuntu-latest' && matrix.node == 24
         run: npm run test:browser
