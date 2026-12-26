@@ -1,4 +1,4 @@
-import {readFileSync, mkdirSync, writeFileSync} from 'node:fs'
+import {copyFileSync, readFileSync, mkdirSync, writeFileSync} from 'node:fs'
 import {build} from 'esbuild'
 
 const read = file => readFileSync(file,'utf8').replaceAll('\r\n','\n').trim()
@@ -24,6 +24,8 @@ writeFileSync('docs/index.html',index)
 const support = fill(read('web/support.html'))
   .replace('%%SERIF%%',headingFont)
   .replace('<!--SNACKS-->',()=>read('web/snacks.svg'))
+mkdirSync('docs/assets',{recursive:true})
+copyFileSync('web/assets/qr.png','docs/assets/qr.png')
 writeFileSync('docs/support.html',support + footer + '<!--\n'+supportFontLicense.replaceAll('--','—')+'\n-->\n')
 // The movable single-file edition uses the embedded support dialog.
 const single = index.replace(/<a id="support"[^>]+>/,'<button id="support" data-action="support">')
